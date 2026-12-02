@@ -12,9 +12,11 @@
     </header>
 
     <main class="contenedor">
-        <h2>Registrar incidencia</h2>
+        <h2 id="titulo-formulario">Registrar incidencia</h2>
 
         <form id="form-incidencia" class="formulario">
+            <input type="hidden" id="id" name="id">
+
             <label for="empleado_id">ID del empleado</label>
             <input type="number" id="empleado_id" name="empleado_id" min="1" required>
 
@@ -43,9 +45,33 @@
             <textarea id="motivo" name="motivo" rows="3" maxlength="255" required></textarea>
 
             <button type="submit">Guardar incidencia</button>
+            <button type="button" id="cancelar" class="secundario" hidden>Cancelar edición</button>
         </form>
 
         <p id="mensaje" class="mensaje" role="status"></p>
+
+        <!-- Listado de incidencias -->
+        <section class="listado">
+            <h2>Incidencias registradas</h2>
+
+            <div class="tabla-contenedor">
+                <table class="tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Empleado</th>
+                            <th>Tipo</th>
+                            <th>Inicio</th>
+                            <th>Fin</th>
+                            <th>Motivo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-incidencias"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
     <script src="js/registro.js"></script>
 </body>
